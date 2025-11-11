@@ -1,0 +1,504 @@
+/* Reset sederhana */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  height: 100%;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #222;
+}
+
+/* Warna dan variabel */
+:root {
+  --accent: #8B3E2F;
+  --accent-dark: #6a2b20;
+  --muted: #666;
+  --card: #fff;
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Latar motif batik ringan */
+body {
+  background-color: #f7f3ef;
+  background-image: radial-gradient(circle at 20% 10%, rgba(139,62,47,0.03) 0 2px, transparent 2px),
+                    linear-gradient(120deg, rgba(139,62,47,0.03), transparent 30%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.brand span {
+  display: block;
+  font-weight: 700;
+  color: var(--accent);
+}
+nav ul {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  align-items: center;
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.cta {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Mobile nav */
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 0;
+  font-size: 20px;
+}
+@media (max-width:880px) {
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 72px;
+    right: 24px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    padding: 12px;
+    border-radius: 12px;
+    flex-direction: column;
+    width: 220px;
+  }
+  .menu-btn {
+    display: block;
+  }
+  nav ul.show {
+    display: flex;
+  }
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  align-items: center;
+  padding: 28px 0;
+}
+.hero .lead {
+  background: pink;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(20,20,20,0.04);
+}
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--glass);
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 14px;
+}
+h2 {
+  font-size: 38px;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+}
+p.lead-desc {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.hero .cta-row {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Showcase image */
+.showcase {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.showcase .img {
+  height: 340px;
+  background: linear-gradient(135deg,var(--accent) 0%, #c88a73 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+}
+.showcase .img small {
+  opacity: 0.95;
+}
+
+/* Sections */
+section {
+  padding: 28px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(21,21,21,0.04);
+}
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.card h3 {
+  margin-bottom: 6px;
+}
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width:880px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .showcase .img {
+    height: 220px;
+  }
+  .grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+@media (max-width:520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  h2 {
+    font-size: 28px;
+  }
+}
+
+footer {
+  border-top: 1px dashed rgba(0,0,0,0.04);
+  padding: 18px 0;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+}
+.flex {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.04);
+  font-weight: 600;
+}
+
+/* Pastikan navbar di atas elemen lain */
+header {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Perbaiki animasi fade agar tidak memblokir klik */
+.fade {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none; /* tidak bisa diklik saat transisi awal */
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto; /* aktifkan klik setelah muncul */
+}
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfite Batik ✨ Cute Edition</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fffaf7, #fff4f4, #fffaf7);
+      color: #4a2e2a;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fffaf5;
+      padding: 15px 40px;
+      border-bottom: 2px solid #ffd9c8;
+      box-shadow: 0 2px 6px rgba(255,182,193,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: 3px solid #ffb6b9;
+      box-shadow: 0 0 6px #ffd1dc;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      color: #e27877;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #e27877;
+      margin-left: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff9fb4;
+      text-shadow: 0 0 4px #ffc6c9;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #fff7f0, #ffeaea);
+      border-radius: 0 0 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "💖";
+      position: absolute;
+      font-size: 45px;
+      color: #ffe0e0;
+      left: 10%;
+      top: 10%;
+      transform: rotate(-20deg);
+    }
+
+    .hero::after {
+      content: "🌸";
+      position: absolute;
+      font-size: 45px;
+      color: #ffe0e0;
+      right: 10%;
+      bottom: 15%;
+      transform: rotate(20deg);
+    }
+
+    .hero h2 {
+      color: #e27877;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #5a3d3d;
+      max-width: 600px;
+      margin: 0 auto 25px auto;
+      font-size: 1.05rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .btn {
+      background-color: #ffb6b9;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(255,182,193,0.6);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #ffc6c9;
+      transform: scale(1.08);
+      box-shadow: 0 5px 12px rgba(255,192,203,0.7);
+    }
+
+    .info {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #7d5b5b;
+    }
+
+    .section {
+      margin: 70px auto;
+      max-width: 900px;
+      text-align: center;
+      background: #fff7f8;
+      border: 2px solid #ffd6e0;
+      border-radius: 25px;
+      padding: 40px 25px;
+      box-shadow: 0 5px 15px rgba(255,182,193,0.3);
+    }
+
+    .section h3 {
+      color: #e27877;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+      position: relative;
+    }
+
+    .section h3::after {
+      content: "✨";
+      margin-left: 8px;
+      font-size: 1.3rem;
+    }
+
+    .batik-img {
+      width: 230px;
+      border-radius: 20px;
+      box-shadow: 0 6px 12px rgba(255,182,193,0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .batik-img:hover {
+      transform: scale(1.05) rotate(-3deg);
+    }
+
+    footer {
+      background-color: #ffe6eb;
+      color: #7d5b5b;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 0.9rem;
+      border-top: 2px solid #ffd1dc;
+      border-top-left-radius: 25px;
+      border-top-right-radius: 25px;
+    }
+
+    footer span {
+      font-weight: 700;
+      color: #e27877;
+    }
+
+    footer .heart {
+      color: #ff7a7a;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      nav a {
+        margin: 0 10px;
+      }
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="Logo Perfite">
+      <h1>Perfite Batik</h1>
+    </div>
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#">Produk</a>
+      <a href="#">Tentang</a>
+      <a href="#">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Perfite Batik 💕 — Kain Tradisi, Sentuhan Manis Modern</h2>
+    <p>Menyediakan kain batik berkualitas premium untuk busana, seragam, dan dekorasi.  
+      Dikerjakan penuh cinta oleh pengrajin berpengalaman dengan desain tradisional nan modern.</p>
+    <div class="buttons">
+      <a href="#" class="btn">🌷 Lihat Koleksi</a>
+      <a href="#" class="btn" style="background:#ffd6e0;">✨ Minta Sampel</a>
+    </div>
+    <p class="info">📍 Jl. Batik No.12, Yogyakarta • ☎️ (0274) 000-000</p>
+  </section>
+
+  <section class="section">
+    <h3>Motif Batik Pilihan</h3>
+    <img src="batik.jpg" alt="Motif Batik" class="batik-img">
+  </section>
+
+  <footer>
+    <p><span>Perfite Batik</span> © 1998 - 2025<br>
+    Dibuat dengan <span class="heart">💗</span> oleh Perfite</p>
+  </footer>
+
+</body>
+</html>
